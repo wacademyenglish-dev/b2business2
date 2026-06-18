@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>WOLF LABS | B2 The M&A Deal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- C-Suite Fonts: Playfair for elegance, Inter for clean reading, Fira Code for data -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-void: #050505;        
+            --bg-panel: #111111;       
+            --bg-card: #1A1A1A;        
+            --accent-brand: #D4AF37; /* Executive Gold */  
+            --accent-light: #F3E5AB; /* Champagne */ 
+            --accent-alert: #E63946; /* Refined Red */  
+            --accent-success: #2A9D8F; /* Refined Green */
+            --accent-warn: #F4A261;
+            --text-main: #E0E0E0;      
+            --text-muted: #888888;     
+            --shadow-glow: 0 0 30px rgba(212, 175, 55, 0.15);
+            --border-light: rgba(255,255,255,0.08);
+            
+            --doc-bg: #F9F9F6;
+            --doc-text: #2C2C2C;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.03), transparent 40%),
+                radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.02), transparent 40%);
+        }
+
+        h1, h2, h3, .font-display { font-family: 'Playfair Display', serif; letter-spacing: -0.01em; }
+        .font-code { font-family: 'Fira Code', monospace; }
+
+        .hint-pt { display: none; color: var(--accent-light); font-size: 0.85em; font-weight: 500; font-style: italic; margin-top: 6px; font-family: 'Inter', sans-serif; letter-spacing: 0.5px; opacity: 0.8;}
+        body.show-translation .hint-pt { display: block; animation: fadeIn 0.3s ease forwards; }
+        body.show-translation span.hint-pt { display: inline-block; }
+
+        #hud-top {
+            position: fixed; top: 0; left: 0; right: 0; padding: 15px 30px;
+            background: rgba(5, 5, 5, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-light); z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+        
+        .hud-metric { background: rgba(255,255,255,0.03); border: 1px solid var(--border-light); padding: 6px 16px; border-radius: 4px; display: flex; align-items: center; gap: 12px;}
+        .hud-val { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums;}
+
+        #mission-arena { height: 100vh; padding-bottom: 120px; }
+
+        .executive-card {
+            background-color: var(--bg-panel); border-radius: 4px; padding: 3rem;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.9); position: relative; transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--accent-brand), #B8860B); color: #000; border-radius: 4px;
+            font-family: 'Inter', sans-serif; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.15em; transition: all 0.3s ease; border: none; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2); font-size: 0.9rem;
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); filter: brightness(1.1);}
+        .btn-gold:active { transform: scale(0.98); }
+
+        .mcq-row {
+            background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 4px; transition: all 0.2s ease; cursor: pointer; display: flex; align-items: center; padding: 1.2rem 1.5rem;
+        }
+        .mcq-row:hover:not(.locked-check) { border-color: var(--accent-brand); background: rgba(212, 175, 55, 0.02);}
+        .mcq-row.correct { border-left: 4px solid var(--accent-brand); background: rgba(212, 175, 55, 0.1); color: var(--accent-light); }
+        .mcq-row.wrong { border-left: 4px solid var(--accent-alert); background: rgba(230, 57, 70, 0.05); color: #FCA5A5; }
+
+        .legal-document {
+            background-color: var(--doc-bg); color: var(--doc-text);
+            font-family: 'Playfair Display', serif; padding: 3rem; border-radius: 4px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.05), 0 10px 30px rgba(0,0,0,0.5);
+            position: relative; overflow: hidden; border-left: 8px solid var(--doc-text);
+        }
+        
+        .legal-clause-slot {
+            display: inline-block; min-width: 200px; border-bottom: 2px dashed #999;
+            color: #999; font-style: italic; padding: 0 10px; transition: all 0.3s ease; font-family: 'Inter', sans-serif;
+        }
+        .legal-clause-slot.filled { border-bottom-color: var(--doc-text); color: var(--doc-text); font-style: normal; font-weight: bold; background: rgba(212,175,55,0.1); }
+        
+        .clause-option {
+            background: var(--bg-panel); border: 1px solid var(--border-light); color: var(--text-main);
+            padding: 1rem; border-radius: 4px; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif;
+            display: flex; align-items: center; gap: 15px; text-align: left;
+        }
+        .clause-option:hover:not(.locked) { border-color: var(--accent-brand); transform: translateY(-2px); }
+        .clause-option.correct { border-color: var(--accent-brand); background: rgba(212, 175, 55, 0.1); }
+        .clause-option.wrong { border-color: var(--accent-alert); opacity: 0.5; }
+
+        .wax-seal {
+            position: absolute; bottom: 20px; right: 30px; width: 80px; height: 80px;
+            background: radial-gradient(circle, #D4AF37 40%, #B8860B 100%); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; color: #fff; font-size: 2rem;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.3), inset 0 0 10px rgba(255,255,255,0.5);
+            opacity: 0; transform: scale(3) rotate(30deg); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+        }
+        .wax-seal::before { content: ''; position: absolute; inset: 5px; border: 2px dotted rgba(255,255,255,0.4); border-radius: 50%; }
+        .wax-seal.stamped { opacity: 1; transform: scale(1) rotate(-10deg); }
+
+        #nav-console {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 80px;
+            background: rgba(17, 17, 17, 0.95); backdrop-filter: blur(20px); border-top: 1px solid var(--border-light);
+            display: flex; justify-content: space-between; align-items: center; padding: 0 40px; z-index: 5000; box-shadow: 0 -10px 40px rgba(0,0,0,0.8);
+        }
+
+        .drawer { background: var(--bg-panel); color: var(--text-main); border-left: 1px solid var(--border-light); transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); z-index: 5100; box-shadow: -20px 0 50px rgba(0,0,0,0.9);}
+        .drawer.active { transform: translateX(0); }
+
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-3px, 0, 0); } 40%, 60% { transform: translate3d(3px, 0, 0); } }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--accent-brand); }
+        ::-webkit-scrollbar-track { background: var(--bg-base); }
+
+        #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+
+        #whiteboard-container {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 4000; pointer-events: none; display: none;
+        }
+        #whiteboard-container.active { display: block; pointer-events: all; }
+        #whiteboard-container.active.write-mode { cursor: text; }
+        #whiteboard-container.active.delete-mode { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="red" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>') 12 12, auto; }
+        #whiteboard-layer { position: absolute; inset: 0; overflow: hidden; background: rgba(5,5,5,0.4); backdrop-filter: blur(2px);}
+        .wb-text-note {
+            position: absolute; min-width: 20px; min-height: 30px; font-size: 1.6rem; font-family: 'Playfair Display', serif;
+            font-weight: 600; outline: none; padding: 4px 10px; border-radius: 4px; white-space: pre-wrap; word-wrap: break-word; max-width: 80vw;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+        }
+        .wb-text-note:focus { border: 1px dashed rgba(212,175,55,0.5); background: rgba(0,0,0,0.8); cursor: text !important;}
+        .wb-tools {
+            position: absolute; bottom: 100px; right: 40px; background: rgba(17, 17, 17, 0.95);
+            border: 1px solid var(--accent-brand); padding: 12px; border-radius: 8px; display: flex; gap: 12px; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+        .wb-btn { width: 32px; height: 32px; border-radius: 4px; border: 1px solid transparent; cursor: pointer; display: flex; justify-content: center; align-items: center; color: white; transition: all 0.2s;}
+        .wb-btn:hover { transform: scale(1.1); border-color: var(--accent-brand);}
+        .wb-btn.active { border-color: var(--accent-brand); box-shadow: 0 0 10px rgba(212,175,55,0.3); }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden text-base">
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div id="hud-top" class="hidden justify-between items-center w-full">
+        <div class="flex items-center gap-8">
+            <div class="hud-metric border-[var(--accent-brand)] bg-[var(--accent-brand)]/5">
+                <i class="fas fa-handshake text-[var(--accent-brand)] text-xl"></i>
+                <div class="flex flex-col">
+                    <span class="text-[9px] font-medium text-[var(--accent-brand)] uppercase tracking-widest font-code">Valuation</span>
+                    <span id="xp-val" class="hud-val text-[var(--accent-brand)]">$0M</span>
+                </div>
+            </div>
+            <div class="hud-metric">
+                <i class="fas fa-chart-pie text-[var(--accent-light)] opacity-70 text-xl"></i>
+                <div class="flex flex-col">
+                    <span class="text-[9px] font-medium text-gray-500 uppercase tracking-widest font-code">Equity</span>
+                    <span id="hp-val" class="hud-val text-[var(--accent-light)]">100%</span>
+                </div>
+            </div>
+        </div>
+        <div class="text-right flex items-center gap-6">
+            <button onclick="toggleTeacherHUD()" class="px-4 py-2 bg-transparent border border-[var(--accent-brand)] text-[var(--accent-brand)] rounded text-[10px] uppercase tracking-widest hover:bg-[var(--accent-brand)] hover:text-black transition-all font-bold font-code"><i class="fas fa-briefcase mr-2"></i>C-Suite Panel</button>
+            <div class="border-l border-gray-700 pl-6">
+                <p class="font-display text-xl font-black text-white tracking-widest leading-none uppercase">WOLF LABS</p>
+                <p class="text-[10px] font-medium text-gray-400 tracking-[0.2em] uppercase mt-1">Upper B2 Executive</p>
+            </div>
+        </div>
+    </div>
+
+    <main id="dashboard" class="flex flex-col items-center relative px-8 pt-16 pb-48 z-10 w-full h-screen overflow-y-auto">
+        <div class="max-w-4xl w-full flex flex-col items-center text-center space-y-8 animate-in fade-in my-auto pb-10">
+            
+            <div class="executive-card p-8 mb-4 mt-10 inline-block border-t-2 border-[var(--accent-brand)] shadow-glow">
+                <div class="w-24 h-24 bg-[var(--bg-void)] rounded-full flex items-center justify-center overflow-hidden border border-[var(--border-light)] mx-auto">
+                    <i class="fas fa-file-contract text-4xl text-[var(--accent-brand)]"></i>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <p class="text-[var(--accent-brand)] font-medium text-xs tracking-[0.4em] uppercase font-code">Module 3</p>
+                <h1 class="text-5xl md:text-7xl font-black text-white leading-tight tracking-tight font-display uppercase">The M&A <br> <span class="italic text-[var(--accent-brand)]">Deal</span></h1>
+                <p class="text-lg text-[var(--text-muted)] font-light mt-6 max-w-2xl mx-auto leading-relaxed">Master the grammar of high-stakes negotiations. Learn to use Alternative Conditionals to impose strict legal and business boundaries.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 font-code mt-6">
+                <span class="px-4 py-2 border border-[var(--accent-brand)]/40 bg-[var(--accent-brand)]/5 text-[10px] font-medium uppercase tracking-widest text-[var(--accent-light)] rounded-full">Mergers & Acquisitions</span>
+                <span class="px-4 py-2 border border-gray-700 text-[10px] font-medium uppercase tracking-widest text-gray-400 rounded-full">Provided That</span>
+                <span class="px-4 py-2 border border-gray-700 text-[10px] font-medium uppercase tracking-widest text-gray-400 rounded-full">Legal Clauses</span>
+            </div>
+            
+            <button onclick="startMission()" class="mt-14 btn-gold px-16 py-4 text-sm mb-10">
+                Enter The Boardroom
+            </button>
+        </div>
+    </main>
+
+    <main id="mission-arena" class="hidden flex-grow flex-col overflow-hidden relative mt-20">
+        <div id="mission-content" class="flex-grow overflow-y-auto px-6 py-12 flex flex-col items-center w-full"></div>
+    </main>
+
+    <footer id="nav-console" class="hidden font-inter">
+        <div class="flex items-center gap-6 w-1/4">
+            <button onclick="goHome()" class="text-gray-500 hover:text-[var(--accent-brand)] transition-colors"><i class="fas fa-power-off text-lg"></i></button>
+            <div class="flex flex-col">
+                <span id="console-title" class="text-[11px] font-bold text-white uppercase tracking-widest truncate font-code">EXECUTIVE B2</span>
+                <span id="console-type" class="text-[10px] font-medium text-gray-400 uppercase tracking-widest">The M&A Deal</span>
+            </div>
+        </div>
+        <div class="flex flex-col items-center gap-3 w-1/2">
+            <div class="flex items-center gap-10">
+                <button onclick="prevStep()" class="text-gray-500 hover:text-white transition-colors"><i class="fas fa-chevron-left text-xl"></i></button>
+                <span id="console-counter" class="text-[10px] font-bold text-[var(--accent-brand)] tracking-[0.3em] uppercase font-code">SLIDE 01</span>
+                <button onclick="nextStep()" class="text-gray-500 hover:text-[var(--accent-brand)] transition-all hover:scale-110"><i class="fas fa-chevron-right text-xl"></i></button>
+            </div>
+            <div class="w-64 h-1 bg-[var(--bg-card)] overflow-hidden rounded-full">
+                <div id="progress-bar" class="h-full bg-[var(--accent-brand)] transition-all duration-300" style="width: 0%;"></div>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-6 w-1/4">
+            <button onclick="toggleWhiteboard()" class="text-gray-500 hover:text-[var(--accent-brand)] transition-colors" title="Whiteboard"><i class="fas fa-pen-nib text-lg"></i></button>
+            <button onclick="toggleFullscreen()" class="text-gray-500 hover:text-white transition-colors" title="Fullscreen"><i class="fas fa-expand text-lg"></i></button>
+            <button onclick="toggleLessonNavigator()" class="text-gray-500 hover:text-[var(--accent-brand)] transition-colors" title="Agenda"><i class="fas fa-bars text-lg"></i></button>
+        </div>
+    </footer>
+
+    <aside id="lesson-navigator" class="fixed right-0 top-0 h-screen w-80 drawer flex flex-col pt-20 z-[5100]">
+        <div class="p-8 border-b border-[var(--border-light)] text-white font-bold uppercase tracking-widest flex justify-between items-center text-xs font-code bg-[var(--bg-void)]">Agenda <button onclick="toggleLessonNavigator()"><i class="fas fa-times text-gray-500 hover:text-[var(--accent-brand)]"></i></button></div>
+        <div id="nav-steps-list" class="flex-grow overflow-y-auto p-4 space-y-1 bg-[var(--bg-panel)] font-inter text-sm"></div>
+    </aside>
+
+    <aside id="teacher-hud" class="fixed right-0 top-0 h-screen w-[350px] drawer flex flex-col pt-20 z-[5100]">
+        <div class="p-8 border-b border-[var(--border-light)] flex justify-between items-center bg-[var(--bg-void)]">
+            <h2 class="font-display text-xl font-bold text-[var(--accent-brand)] tracking-widest uppercase"><i class="fas fa-briefcase mr-2"></i> C-Suite</h2>
+            <button onclick="toggleTeacherHUD()"><i class="fas fa-times text-lg text-gray-500 hover:text-white"></i></button>
+        </div>
+        <div class="flex-grow overflow-y-auto p-8 space-y-8 bg-[var(--bg-panel)]">
+            <div class="bg-[var(--accent-brand)]/5 p-6 rounded border border-[var(--accent-brand)]/30">
+                <p class="text-[10px] font-medium text-[var(--accent-brand)] uppercase tracking-widest mb-3 font-code">B2 Goal</p>
+                <p class="text-sm text-gray-300 leading-relaxed font-inter font-light">Train the student to negotiate and impose strict boundaries using advanced conditionals (Provided that, Unless, Supposing) in high-stakes corporate scenarios.</p>
+            </div>
+            <div>
+                <p class="text-[10px] font-medium text-gray-400 uppercase tracking-widest mb-4 font-code">Language Support</p>
+                <button onclick="toggleTranslations()" class="w-full py-3 bg-[var(--bg-card)] text-white border border-gray-700 rounded font-medium text-xs hover:border-[var(--accent-brand)] transition-all tracking-widest uppercase flex items-center justify-center gap-2"><i class="fas fa-language text-[var(--accent-brand)]"></i> Toggle Hints</button>
+            </div>
+            <div>
+                <p class="text-[10px] font-medium text-gray-400 uppercase tracking-widest mb-4 font-code">Bonus Actions</p>
+                <div class="space-y-3 font-code">
+                    <button onclick="triggerPraise('SHARK', 'Exceptional negotiation logic and legal phrasing.')" class="w-full py-4 bg-[var(--bg-card)] text-[var(--accent-brand)] border border-gray-700 rounded font-bold text-xs hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/10 transition-all tracking-widest uppercase">SEND: SHARK</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div id="praise-overlay" class="fixed inset-0 z-[6000] flex items-center justify-center bg-black/95 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-500 p-4">
+        <div id="praise-card" class="executive-card p-16 text-center transform scale-50 transition-transform duration-700 border border-[var(--accent-brand)] shadow-[0_0_50px_rgba(212,175,55,0.2)]">
+            <h2 id="praise-main" class="font-display text-5xl md:text-7xl font-bold tracking-tight uppercase mb-4 text-[var(--accent-brand)]"></h2>
+            <p id="praise-sub" class="text-sm font-medium tracking-[0.2em] uppercase mt-6 text-white font-inter opacity-70"></p>
+        </div>
+    </div>
+
+    <div id="whiteboard-container" class="write-mode">
+        <div id="whiteboard-layer"></div>
+        <div class="wb-tools">
+            <button class="wb-btn active" style="background: #E0E0E0;" onclick="setWbColor('#E0E0E0', this)" title="White"></button>
+            <button class="wb-btn" style="background: #D4AF37;" onclick="setWbColor('#D4AF37', this)" title="Gold"></button>
+            <button class="wb-btn" style="background: #2A9D8F;" onclick="setWbColor('#2A9D8F', this)" title="Green"></button>
+            <button class="wb-btn" style="background: #E63946;" onclick="setWbColor('#E63946', this)" title="Red"></button>
+            <div class="w-full h-px bg-gray-700 my-1"></div>
+            <button class="wb-btn" style="background: transparent; color: white;" onclick="setWbMode('text', this)" title="Text Mode"><i class="fas fa-font"></i></button>
+            <button class="wb-btn" style="background: transparent; color: var(--accent-alert);" onclick="setWbMode('delete', this)" title="Erase Word"><i class="fas fa-eraser"></i></button>
+            <button class="wb-btn" style="background: transparent; color: var(--accent-alert);" onclick="clearWhiteboard()" title="Clear All"><i class="fas fa-trash"></i></button>
+            <button class="wb-btn" style="background: transparent; color: white;" onclick="toggleWhiteboard()" title="Close"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <script>
+        let state = { hp: 100, xp: 0, current: 0 }; 
+        const esc = (s) => s ? s.replace(/'/g, "\\'").replace(/"/g, "&quot;") : "";
+        
+        const TYPES = { COVER: "Briefing", WARMUP: "Incident", VOCAB: "Terms", GRAMMAR: "Logic", CONTRACT: "Term Sheet", MCQ: "Check", DILEMMA: "Dilemma", SPEAKING: "Execution", WRAP: "Signed" };
+        function step(type, title, html) { return { type, title, html }; }
+
+        function updateHUD() {
+            const h = document.getElementById('hp-val'); if(h) h.innerText = Math.max(0, state.hp) + '%';
+            if (state.hp <= 30) h.classList.replace('text-[var(--accent-light)]', 'text-[var(--accent-alert)]');
+            else h.classList.replace('text-[var(--accent-alert)]', 'text-[var(--accent-light)]');
+            const x = document.getElementById('xp-val'); if(x) x.innerText = '$' + state.xp + 'M';
+        }
+
+        const buildFollowUp = (tag, text, color="var(--accent-brand)") => `
+            <div class="mt-10 w-full bg-[var(--bg-card)] border-l-2 p-6 flex flex-col md:flex-row md:items-center gap-6 shadow-md" style="border-left-color: ${color}; border-radius: 0 4px 4px 0;">
+                <div class="w-10 h-10 rounded bg-[var(--bg-void)] border flex items-center justify-center flex-shrink-0" style="border-color: ${color}40;"><i class="fas fa-comment-dots text-lg" style="color: ${color}"></i></div>
+                <div class="text-left flex-grow">
+                    <p class="text-[9px] font-bold uppercase tracking-widest mb-1 font-code" style="color: ${color}">${tag}</p>
+                    <p class="text-lg text-white font-inter font-light italic leading-relaxed">"${text}"</p>
+                </div>
+            </div>
+        `;
+
+        const bGuide = (title, points) => step(TYPES.COVER, title, `
+            <div class="max-w-4xl mx-auto space-y-10 animate-in fade-in py-10">
+                <div class="executive-card border-t-2 border-[var(--accent-brand)]">
+                    <p class="text-[var(--accent-brand)] font-medium uppercase tracking-[0.3em] text-[10px] mb-8 flex items-center gap-3 font-code">
+                        <i class="fas fa-file-signature text-sm"></i> Executive Summary
+                    </p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-10 pb-8 border-b border-[var(--border-light)]">${title}</h2>
+                    <div class="space-y-6 font-inter">
+                        ${points.map(p => `<p class="text-lg text-[var(--text-main)] font-light leading-relaxed flex items-start gap-4"><i class="fas fa-check text-[var(--accent-brand)] text-[14px] mt-1.5 opacity-60"></i> ${p}</p>`).join('')}
+                    </div>
+                </div>
+            </div>
+        `);
+
+        const bIncident = (id, title, prompt, incidents) => step(TYPES.WARMUP, title, `
+            <div class="max-w-5xl mx-auto w-full flex flex-col items-center py-10 animate-in fade-in" id="incident-${id}">
+                <div class="w-16 h-16 bg-[var(--bg-card)] border border-[var(--border-light)] rounded flex items-center justify-center mb-8 shadow-md">
+                    <i class="fas fa-chess-king text-2xl text-[var(--accent-light)] opacity-80"></i>
+                </div>
+                <p class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-[0.4em] mb-4 font-code">The Strategy</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white tracking-tight mb-6 text-center">${title}</h2>
+                <p class="text-[var(--text-main)] text-xl font-light mb-12 text-center max-w-2xl font-inter leading-relaxed">${prompt}</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mb-10">
+                    ${incidents.map((c, i) => `
+                        <button onclick="selectIncident('${id}', this, '${esc(c.followup)}')" class="incident-card relative bg-[var(--bg-card)] border border-[var(--border-light)] rounded p-8 text-left transition-all hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/5 hover:-translate-y-1">
+                            <h3 class="text-lg font-bold text-white mb-3 font-inter">${c.title}</h3>
+                            <p class="text-sm text-[var(--text-muted)] font-inter font-light leading-relaxed">${c.desc}</p>
+                        </button>
+                    `).join('')}
+                </div>
+                
+                <div id="incident-fb-${id}" class="hidden w-full transition-all duration-500">
+                    ${buildFollowUp("WHERE DO YOU STAND", "", "var(--accent-brand)")}
+                </div>
+            </div>
+        `);
+
+        const bGrammar = (title, rule, examples, tagColor="var(--accent-brand)", followupTag="", followupText="") => step(TYPES.GRAMMAR, title, `
+            <div class="max-w-5xl mx-auto space-y-10 animate-in fade-in py-10">
+                <div class="text-center space-y-4 mb-14">
+                    <p class="text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-[0.4em] mb-4 font-code">Framework</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white tracking-tight">${title}</h2>
+                </div>
+                <div class="executive-card mb-12 border-l-2" style="border-left-color: ${tagColor}">
+                    <p class="text-xl text-white font-light leading-relaxed font-inter">${rule.replace(/\[(.*?)\]/g, `<span style="color: ${tagColor}" class="font-semibold">$1</span>`)}</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    ${examples.map(ex => `
+                        <div class="bg-[var(--bg-card)] border border-[var(--border-light)] p-8 rounded text-center">
+                            <p class="text-[10px] font-bold uppercase text-[var(--text-muted)] tracking-widest mb-6 font-code border-b border-[var(--border-light)] pb-4">${ex.context}</p>
+                            <p class="text-xl font-medium text-white leading-relaxed font-inter">"${ex.text.replace(/\[(.*?)\]/g, `<span style="color: ${tagColor}">$1</span>`)}"</p>
+                        </div>
+                    `).join('')}
+                </div>
+                ${followupText ? buildFollowUp(followupTag, followupText, tagColor) : ''}
+            </div>
+        `);
+
+        const bContract = (id, title, contextText, docText, options, followupTag="", followupText="") => {
+            const optsHtml = options.map((opt, i) => `
+                <div class="clause-option group" onclick="handleClause('${id}', this, ${opt.correct}, '${esc(opt.fill)}')">
+                    <div class="w-8 h-8 rounded border border-[var(--border-light)] flex items-center justify-center font-code text-xs text-[var(--text-muted)] group-hover:border-[var(--accent-brand)] transition-colors flex-shrink-0">${String.fromCharCode(65+i)}</div>
+                    <span class="text-base font-inter flex-grow">${opt.text.replace(/\[(.*?)\]/g, '<span class="text-[var(--accent-brand)] font-bold">$1</span>')}</span>
+                </div>
+            `).join('');
+
+            return step(TYPES.CONTRACT, title, `
+                <div class="max-w-6xl mx-auto w-full flex flex-col items-center py-10 animate-in fade-in" id="contract-${id}">
+                    <p class="text-[10px] font-bold text-[var(--accent-brand)] uppercase tracking-[0.4em] mb-4 font-code border border-[var(--accent-brand)]/30 px-4 py-1 rounded-sm">The Term Sheet</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white tracking-tight mb-4 text-center">${title}</h2>
+                    <p class="text-xl text-[var(--text-muted)] font-inter font-light mb-12 text-center max-w-2xl">${contextText}</p>
+                    
+                    <div class="w-full flex flex-col lg:flex-row gap-10 items-stretch">
+                        <!-- Left: Legal Document -->
+                        <div class="w-full lg:w-1/2 flex flex-col">
+                            <div class="legal-document flex-grow relative">
+                                <p class="text-xs uppercase tracking-widest text-[#999] mb-8 font-inter border-b border-[#ddd] pb-2 font-bold">Clause IV - Draft</p>
+                                <p class="text-2xl leading-relaxed">
+                                    ${docText.replace('_____', `<span id="slot-${id}" class="legal-clause-slot">________________</span>`)}
+                                </p>
+                                <div id="seal-${id}" class="wax-seal"><i class="fas fa-check"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Clause Selector -->
+                        <div class="w-full lg:w-1/2 flex flex-col justify-center gap-4" id="clause-opts-${id}">
+                            <p class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-widest mb-1 font-code">Select Contract Condition</p>
+                            ${optsHtml}
+                        </div>
+                    </div>
+
+                    <div id="contract-fb-${id}" class="w-full mt-10 hidden transition-all duration-500">
+                        ${followupText ? buildFollowUp(followupTag, followupText) : ''}
+                    </div>
+                </div>
+            `);
+        };
+
+        const bMCQ = (id, title, prompt, options, correctIdx, followupTag="", followupText="") => step(TYPES.MCQ, title, `
+            <div class="max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[60vh] text-center space-y-8 animate-in fade-in py-10">
+                <p class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-[0.4em] mb-2 font-code">Logic Check</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">${title}</h2>
+                <p class="text-xl text-[var(--text-main)] font-light max-w-2xl font-inter leading-relaxed">${prompt}</p>
+                
+                <div class="w-full max-w-2xl space-y-4 mt-8">
+                    ${options.map((opt, i) => `
+                        <div class="mcq-row locked-check group" onclick="handleMCQ('${id}', this, ${i === correctIdx})">
+                            <div class="w-10 h-10 rounded border border-[var(--border-light)] bg-[var(--bg-void)] flex items-center justify-center text-sm font-bold text-[var(--text-muted)] mr-5 font-code group-hover:border-[var(--accent-brand)] group-hover:text-white transition-colors">${String.fromCharCode(65 + i)}</div>
+                            <span class="text-lg font-medium text-white text-left font-inter flex-grow">${opt.replace(/\[(.*?)\]/g, '<span class="text-[var(--accent-brand)]">$1</span>')}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div id="followup-box-${id}" class="hidden w-full max-w-2xl mt-8 transition-all">
+                    ${followupText ? buildFollowUp(followupTag, followupText) : ''}
+                </div>
+            </div>
+        `);
+
+        function bDiscussion(title, subtitle, tag, text, color="var(--accent-brand)") {
+            return step(TYPES.DILEMMA, title, `
+                <div class="max-w-4xl mx-auto py-16 animate-in fade-in flex flex-col items-center text-center">
+                    <i class="fas fa-users-cog text-5xl mb-6 text-[var(--accent-brand)] opacity-80"></i>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">${title}</h2>
+                    <p class="text-xl text-[var(--text-muted)] font-inter font-light mb-12 max-w-2xl leading-relaxed">${subtitle}</p>
+                    <div class="w-full text-left">${buildFollowUp(tag, text, color)}</div>
+                </div>
+            `);
+        }
+
+        function bTheBuyout(title, prompt, instructions, template) {
+            return step(TYPES.SPEAKING, title, `
+                <div class="max-w-4xl mx-auto w-full flex flex-col items-center justify-center min-h-[60vh] text-center animate-in fade-in py-10 relative">
+                    <div class="w-20 h-20 bg-[var(--bg-void)] border border-[var(--accent-brand)] rounded flex items-center justify-center mb-8 shadow-glow"><i class="fas fa-handshake text-3xl text-[var(--accent-brand)] animate-pulse"></i></div>
+                    <p class="text-[10px] font-bold text-[var(--accent-brand)] uppercase tracking-[0.4em] mb-4 font-code">Live Execution</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight mb-6">${prompt}</h2>
+                    <p class="text-[var(--text-main)] text-xl font-light mb-12 font-inter leading-relaxed">${instructions}</p>
+                    
+                    <div class="w-full executive-card text-left border-l-2 border-[var(--accent-brand)] bg-[var(--bg-void)]">
+                        <p class="text-[10px] font-medium text-[var(--text-muted)] uppercase tracking-widest mb-6 font-code border-b border-gray-800 pb-2">The Term Sheet Blueprint</p>
+                        <div class="text-xl font-medium text-white leading-loose font-inter whitespace-pre-wrap">${template.replace(/\[(.*?)\]/g, '<span class="text-[var(--accent-brand)] border-b border-dashed border-[var(--accent-brand)] pb-1 px-1">[$1]</span>')}</div>
+                    </div>
+
+                    <div class="mt-16 w-full flex flex-col items-center">
+                        <div class="text-6xl font-display font-bold text-white mb-8 tabular-nums tracking-widest" id="pitch-timer">00:60</div>
+                        <button onclick="startPitchTimer(this)" class="btn-gold px-12 py-4"><i class="fas fa-play mr-2"></i> Present Terms</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        const lessonData = [
+            // 1
+            bGuide("The M&A Deal", [
+                "Level: B2 Upper-Intermediate.",
+                "Focus: Mergers & Acquisitions, Legal English, and high-stakes negotiation.",
+                "Grammar Masterclass: Alternative Conditionals (Provided that, Unless, Supposing, Even if) to set strict business boundaries.",
+                "Grammar Mechanics: Inversion for absolute emphasis ('Had we known...').",
+                "Climax: A 60-second Boardroom Negotiation where you must impose contract terms on a hostile CEO."
+            ]),
+            
+            // 2
+            bIncident("wu1", "The Takeover Dilemma", "Your tech company has enough cash to buy a highly successful, but culturally toxic, competitor. How do you approach the acquisition?", [
+                { title: "Hostile Takeover", desc: "Buy the majority of shares secretly. Force their CEO out.", followup: "If you force the CEO out, will the top talent leave the company immediately?" },
+                { title: "Friendly Merger", desc: "Negotiate a 'Merger of Equals'. Keep both leadership teams.", followup: "If you have two CEOs making decisions, who actually runs the company?" },
+                { title: "Acqui-hire", desc: "Buy the company, kill their product, and just keep their engineers.", followup: "Is it ethical to destroy a competitor's product just to steal their employees?" }
+            ]),
+
+            // 3
+            bDiscussion("The Human Cost", "Mergers usually mean 'redundancies'. If two companies merge, you don't need two HR directors or two CFOs.", "DILEMMA", "Your company just bought a rival. You have to fire 500 people to make the deal profitable. Can you sleep at night doing this?"),
+
+            // 4
+            bGrammar("Leveling Up from 'If'", "In B2 Business English, 'If' is often too weak or vague for legal agreements. We use strict alternatives to set clear boundaries and conditions.", [
+                {context: "Vague (A2)", text: "'[If] you lower the price, we will buy it.'"},
+                {context: "Strict Legal Boundary (B2)", text: "'We will sign the contract [provided that] you lower the price.'"}
+            ], "var(--accent-brand)", "WHERE DO YOU STAND", "Do you believe a strong contract is more important than a strong relationship based on trust?"),
+
+            // 5
+            bGrammar("1. Provided That / As Long As", "These phrases mean 'On the condition that'. They are extremely strong and non-negotiable.", [
+                {context: "Setting a Condition", text: "'We will keep your CEO, [provided that] he reports directly to me.'"},
+                {context: "Setting a Limit", text: "'You can use our IP [as long as] you don't sell it to competitors.'"}
+            ], "var(--accent-brand)", "PERSONAL", "Have you ever accepted a job 'provided that' they gave you something specific (like remote work)?"),
+
+            // 6
+            bContract("c1", "Protecting the IP", "The competitor wants to merge, but they have a history of stealing patents. Set a strict boundary.", 
+                "We agree to share our proprietary algorithms, _____ you sign a non-compete agreement.", [
+                {text: "[if] you sign", correct: false, fill: "if you sign"},
+                {text: "[provided that] you sign", correct: true, fill: "provided that you sign"}
+            ], "WHERE DO YOU STAND", "If a competitor steals your idea but executes it better, who deserves the market share?"),
+
+            // 7
+            bMCQ("mc1", "Strict Conditions", "Which sentence sounds like a stronger legal demand?", [
+                "I will sign if you pay the bonus.", "I will sign provided that you pay the bonus.", "I sign if you pay the bonus."
+            ], 1, "PERSONAL", "Have you ever signed a contract and regretted it later?"),
+
+            // 8
+            bDiscussion("Due Diligence", "Before buying a company, auditors do 'Due Diligence' to find hidden debts or lawsuits (skeletons in the closet).", "DILEMMA", "During due diligence, you discover the company you are buying used child labor 10 years ago. The current CEO didn't know. Do you cancel the $1 Billion deal?"),
+
+            // 9
+            bGrammar("2. Unless", "'Unless' means 'If not'. It is used to give an Ultimatum or a threat in negotiations.", [
+                {context: "The Ultimatum", text: "'We will walk away from this deal [unless] you show us the real financial data.'"},
+                {context: "The Deadline", text: "'The offer expires at midnight [unless] we receive your signature.'"}
+            ]),
+
+            // 10
+            bContract("c2", "The Ultimatum", "The competitor is hiding their Q3 financial losses. You need to force them to reveal the data.", 
+                "We will immediately cancel the acquisition _____ full access to the Q3 financial reports by tomorrow morning.", [
+                {text: "[unless we receive]", correct: true, fill: "unless we receive"},
+                {text: "[if we receive]", correct: false, fill: "if we receive"}
+            ], "WHERE DO YOU STAND", "Is bluffing (threatening to walk away when you actually want the deal) a necessary skill in business?"),
+
+            // 11
+            bMCQ("mc2", "The Ultimatum Logic", "Flat: 'If you don't lower the price, we won't buy.' -> Advanced: We won't buy _____ lower the price.", [
+                "provided that you", "unless you", "as long as you"
+            ], 1, "PERSONAL", "Have you ever given an ultimatum to your boss? (e.g., 'Unless you raise my salary, I will quit')"),
+
+            // 12
+            bDiscussion("Cultural Clash", "70% of mergers fail because the company cultures are toxic to each other (e.g., A formal bank buys a relaxed tech startup).", "PERSONAL", "Have you ever had to adapt to a completely new management style? How did you survive?"),
+
+            // 13
+            bGrammar("3. Suppose / Supposing", "Used to introduce a hypothetical scenario to test the other person's reaction without making a formal offer.", [
+                {context: "Testing the waters", text: "'[Supposing] we offered $50 million, would you step down as CEO?'"},
+                {context: "Exploring risk", text: "'[Suppose] the market crashes next year. How will this merger survive?'"}
+            ], "var(--accent-light)"),
+
+            // 14
+            bContract("c3", "Testing the Waters", "You want to know if the founder is willing to leave the company, but you don't want to officially fire him yet.", 
+                "_____, hypothetically, we offered you a $10M exit package. Would you be willing to leave the board of directors?", [
+                {text: "[Provided that]", correct: false, fill: "Provided that"},
+                {text: "[Supposing]", correct: true, fill: "Supposing"}
+            ], "DILEMMA", "If you built a company from zero, would you take $10M to walk away and let someone else control your creation?"),
+
+            // 15
+            bMCQ("mc3", "Hypotheticals", "Which phrase is used to test an idea safely?", [
+                "Provided that we offer...", "Unless we offer...", "Supposing we offered..."
+            ], 2, "WHERE DO YOU STAND", "In negotiations, is it better to name your price first, or let the other person name theirs?"),
+
+            // 16
+            bDiscussion("The Founder's Ego", "Founders often overvalue their companies because of emotional attachment.", "WHERE DO YOU STAND", "Should emotions ever be part of a business negotiation, or should it be strictly about the numbers?"),
+
+            // 17
+            bGrammar("4. Even if", "Used to show that a condition will NOT change the outcome. It shows absolute firmness.", [
+                {context: "Standing Firm", text: "'We are not changing the brand name, [even if] you offer more money.'"},
+                {context: "Rejecting Leverage", text: "'[Even if] you go to our competitors, they won't give you a better deal.'"}
+            ], "var(--accent-alert)"),
+
+            // 18
+            bContract("c4", "Absolute Firmness", "The competitor is threatening to leak the deal to the press if you don't increase the price.", 
+                "Our valuation remains at $40M, _____ you decide to walk away from this table today.", [
+                {text: "[even if]", correct: true, fill: "even if"},
+                {text: "[unless]", correct: false, fill: "unless"}
+            ], "PERSONAL", "Tell me about a time you refused to compromise on something important at work."),
+
+            // 19
+            bMCQ("mc4", "Firm Outcomes", "Flat: 'I won't accept, regardless of the money.' -> Advanced: I won't accept, _____ you double the offer.", [
+                "provided that", "even if", "suppose"
+            ], 1, "DILEMMA", "If a competitor offered you double your current salary, but you knew their culture was incredibly toxic, would you take it?"),
+
+            // 20
+            bGrammar("5. Advanced Inversion (Had we known...)", "To sound incredibly formal when talking about past regrets or conditions, we drop the 'If' and invert the verb and subject. Very common in the C-Suite.", [
+                {context: "Standard Past Conditional", text: "'If we had known about the debt, we wouldn't have bought the company.'"},
+                {context: "C-Suite Inversion", text: "'[Had we known] about the debt, we wouldn't have bought the company.'"}
+            ], "var(--text-main)", "PERSONAL", "Looking back at your career, what is something you wish you 'had known' earlier?"),
+
+            // 21
+            bContract("c5", "The Post-Mortem", "The deal closed, but you discovered a massive lawsuit they hid from you. You are talking to your lawyers.", 
+                "_____ the extent of these legal liabilities, we would have immediately terminated the acquisition.", [
+                {text: "[If we knew]", correct: false, fill: "If we knew"},
+                {text: "[Had we known]", correct: true, fill: "Had we known"}
+            ], "WHERE DO YOU STAND", "Is regret a useless emotion in business, or is it a necessary tool for learning?"),
+
+            // 22
+            bMCQ("mc5", "Inversion Check", "Which sentence is grammatically correct and highly formal?", [
+                "Had I seen the report, I would have warned you.", "Had I saw the report, I would have warned you.", "If I had seen the report, I had warned you."
+            ], 0, "DILEMMA", "You approved a bad deal that cost the company $1M. Do you hide it and try to fix it secretly, or confess to the board immediately?"),
+
+            // 23
+            bDiscussion("The Monopoly Question", "When massive tech companies buy all their small competitors, innovation often dies.", "WHERE DO YOU STAND", "Should governments block massive M&A deals (like Facebook buying Instagram) to prevent monopolies, or is that just the free market working?"),
+
+            // 24
+            bGuide("The Term Sheet Blueprint", [
+                "When negotiating high-stakes deals, use these to set boundaries:",
+                "1. The Boundary: 'We will agree [provided that] you...'",
+                "2. The Ultimatum: 'The deal is off [unless] we see...'",
+                "3. The Test: '[Supposing] we change the terms, would you...'",
+                "4. The Wall: 'We won't accept, [even if] you...'",
+                "5. The Regret: '[Had we known] this earlier, we would have...'"
+            ]),
+
+            // 25
+            bTheBuyout("The Boardroom Buyout", "You are acquiring the teacher's company. Dictate the terms.", "The teacher's company has great tech but terrible management. You have 60 seconds to present your final offer, impose strict conditions, and give an ultimatum.", "We are prepared to acquire your company for $50M, [provided that]...\n\nHowever, [supposing] we finalize this deal, we need to know...\n\nThis offer is non-negotiable, [even if]...\n\nWe will walk away from this table today [unless]...")
+        ];
+
+        function selectIncident(id, btn, followup) {
+            const container = document.getElementById(`incident-${id}`);
+            container.querySelectorAll('.incident-card').forEach(c => { 
+                c.classList.remove('selected', 'border-[var(--accent-brand)]'); 
+                c.style.opacity = '0.3'; 
+            });
+            btn.style.opacity = '1'; btn.classList.add('selected', 'border-[var(--accent-brand)]');
+            
+            const fbBox = document.getElementById(`incident-fb-${id}`);
+            fbBox.innerHTML = buildFollowUp("WHERE DO YOU STAND", followup, "var(--accent-brand)");
+            fbBox.classList.remove('hidden'); fbBox.classList.add('fade-in');
+        }
+
+        function handleClause(id, row, isCorrect, fillText) {
+            if(row.parentElement.classList.contains('locked')) return;
+            row.parentElement.classList.add('locked');
+            
+            const allRows = row.parentElement.querySelectorAll('.clause-option');
+            allRows.forEach(r => {
+                if(r !== row) { r.style.opacity = '0.3'; r.style.pointerEvents = 'none'; }
+            });
+
+            if(isCorrect) {
+                row.classList.add('correct');
+                state.xp += 10; updateHUD(); 
+                
+                const slot = document.getElementById(`slot-${id}`);
+                slot.innerText = fillText;
+                slot.classList.add('filled');
+
+                const seal = document.getElementById(`seal-${id}`);
+                seal.classList.add('stamped');
+                shootConfetti();
+
+                const resBox = document.getElementById(`contract-fb-${id}`);
+                if(resBox.innerHTML.trim() !== "") {
+                    resBox.classList.remove('hidden');
+                    resBox.classList.add('block', 'fade-in');
+                }
+            } else {
+                row.classList.add('wrong', 'shake');
+                state.hp -= 10; updateHUD();
+                setTimeout(() => row.parentElement.classList.remove('locked'), 1000);
+                setTimeout(() => row.classList.remove('wrong', 'shake'), 1000);
+                allRows.forEach(r => { r.style.opacity = '1'; r.style.pointerEvents = 'auto'; });
+            }
+        }
+
+        function handleMCQ(id, row, isCorrect) {
+            if(row.classList.contains('locked-check')) {
+                const parent = row.parentElement; 
+                Array.from(parent.children).forEach(child => { 
+                    child.classList.add('opacity-40', 'pointer-events-none'); 
+                    child.classList.remove('locked-check');
+                });
+                row.classList.remove('opacity-40', 'pointer-events-none'); 
+                
+                if(isCorrect) {
+                    row.classList.add('correct'); state.xp += 5; updateHUD(); shootConfetti();
+                } else { 
+                    row.classList.add('wrong', 'shake'); state.hp -= 5; updateHUD(); 
+                    Array.from(parent.children).forEach(child => {
+                        if (child.onclick && child.onclick.toString().includes('true')) {
+                            child.classList.remove('opacity-40', 'pointer-events-none');
+                            child.classList.add('correct');
+                        }
+                    });
+                }
+                const fBox = document.getElementById(`followup-box-${id}`); if(fBox && fBox.innerHTML.trim() !== "") { fBox.classList.remove('hidden'); fBox.classList.add('fade-in'); }
+            }
+        }
+
+        let pitchInterval;
+        function startPitchTimer(btn) {
+            btn.style.display = 'none';
+            let time = 60;
+            const display = document.getElementById('pitch-timer');
+            display.classList.add('text-[var(--accent-alert)]');
+            pitchInterval = setInterval(() => {
+                time--;
+                display.innerText = `00:${time < 10 ? '0'+time : time}`;
+                if (time <= 10) display.classList.add('animate-pulse');
+                if (time <= 0) { clearInterval(pitchInterval); display.innerText = "DEAL SIGNED"; shootConfetti(); state.xp += 50; updateHUD(); display.classList.remove('animate-pulse');}
+            }, 1000);
+        }
+
+        function buildLessonNavigator() {
+            const list = document.getElementById('nav-steps-list');
+            if (!list) return;
+            list.innerHTML = '';
+            lessonData.forEach((step, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3 rounded mb-1 transition-all duration-200 border border-transparent text-[var(--text-muted)] hover:bg-[var(--bg-card)] hover:text-white flex flex-col font-inter';
+                btn.innerHTML = `<span class="text-[9px] uppercase tracking-widest opacity-70 font-code mb-1 text-[var(--accent-brand)]">${step.type}</span> <span class="font-medium">${String(index + 1).padStart(2, '0')}. ${step.title}</span>`;
+                btn.onclick = () => { state.current = index; renderStep(); toggleLessonNavigator(); };
+                list.appendChild(btn);
+            });
+        }
+
+        function toggleElementClass(id, action, className) {
+            const el = document.getElementById(id);
+            if (el) { if (action === 'add') el.classList.add(className); else if (action === 'remove') el.classList.remove(className); }
+        }
+
+        function startMission() {
+            toggleElementClass('dashboard', 'add', 'hidden'); toggleElementClass('dashboard', 'remove', 'flex');
+            toggleElementClass('hud-top', 'remove', 'hidden'); toggleElementClass('hud-top', 'add', 'flex');
+            toggleElementClass('mission-arena', 'remove', 'hidden'); toggleElementClass('mission-arena', 'add', 'flex');
+            toggleElementClass('nav-console', 'remove', 'hidden'); toggleElementClass('nav-console', 'add', 'flex');
+            buildLessonNavigator(); renderStep();
+        }
+
+        function goHome() {
+            toggleElementClass('dashboard', 'remove', 'hidden'); toggleElementClass('dashboard', 'add', 'flex');
+            toggleElementClass('hud-top', 'add', 'hidden'); toggleElementClass('hud-top', 'remove', 'flex');
+            toggleElementClass('mission-arena', 'add', 'hidden'); toggleElementClass('mission-arena', 'remove', 'flex');
+            toggleElementClass('nav-console', 'add', 'hidden'); toggleElementClass('nav-console', 'remove', 'flex');
+            state.current = 0; state.hp = 100; state.xp = 0; updateHUD();
+            document.getElementById('lesson-navigator')?.classList.remove('active');
+            document.getElementById('teacher-hud')?.classList.remove('active');
+            clearInterval(pitchInterval);
+        }
+
+        function renderStep() {
+            if (!lessonData || !lessonData[state.current]) return;
+            const step = lessonData[state.current];
+            const sCount = document.getElementById('console-counter'); if(sCount) sCount.innerText = `SLIDE ${String(state.current + 1).padStart(2, '0')}/${lessonData.length}`;
+            const content = document.getElementById('mission-content'); if(content) content.innerHTML = `<div class="w-full max-w-7xl mx-auto">${step.html}</div>`;
+            
+            const pBar = document.getElementById('progress-bar');
+            if(pBar) pBar.style.width = `${((state.current + 1) / lessonData.length) * 100}%`;
+
+            updateHUD();
+            
+            const navList = document.getElementById('nav-steps-list');
+            if (navList) {
+                Array.from(navList.children).forEach((btn, i) => {
+                    if(i === state.current) { btn.classList.add('bg-[var(--bg-card)]', 'text-white', 'border-l-2', 'border-[var(--accent-brand)]'); btn.classList.remove('text-[var(--text-muted)]'); } 
+                    else { btn.classList.remove('bg-[var(--bg-card)]', 'text-white', 'border-l-2', 'border-[var(--accent-brand)]'); btn.classList.add('text-[var(--text-muted)]'); }
+                });
+            }
+            clearInterval(pitchInterval);
+        }
+
+        function nextStep() { if (state.current < lessonData.length - 1) { state.current++; renderStep(); } }
+        function prevStep() { if (state.current > 0) { state.current--; renderStep(); } }
+        
+        function toggleLessonNavigator() { document.getElementById('lesson-navigator').classList.toggle('active'); document.getElementById('teacher-hud')?.classList.remove('active'); }
+        function toggleTeacherHUD() { document.getElementById('teacher-hud').classList.toggle('active'); document.getElementById('lesson-navigator')?.classList.remove('active'); }
+        function toggleTranslations() { document.body.classList.toggle('show-translation'); }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(err => console.log(err)); } 
+            else { if (document.exitFullscreen) document.exitFullscreen(); }
+        }
+
+        let wbTextColor = '#E0E0E0';
+        let wbToolMode = 'text';
+
+        function toggleWhiteboard() { document.getElementById('whiteboard-container').classList.toggle('active'); }
+
+        function setWbColor(color, btn) {
+            wbTextColor = color; wbToolMode = 'text';
+            document.getElementById('whiteboard-container').className = 'active write-mode';
+            document.querySelectorAll('.wb-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+        }
+
+        function setWbMode(mode, btn) {
+            wbToolMode = mode;
+            document.getElementById('whiteboard-container').className = mode === 'text' ? 'active write-mode' : 'active delete-mode';
+            document.querySelectorAll('.wb-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+        }
+
+        function clearWhiteboard() { document.getElementById('whiteboard-layer').innerHTML = ''; }
+
+        const wbContainer = document.getElementById('whiteboard-container');
+        if(wbContainer) {
+            wbContainer.addEventListener('click', function(e) {
+                if(e.target.closest('.wb-tools')) return;
+                const layer = document.getElementById('whiteboard-layer');
+                if(wbToolMode === 'delete') {
+                    if(e.target.classList.contains('wb-text-note')) {
+                        e.target.style.transform = 'scale(0.8)'; e.target.style.opacity = '0';
+                        setTimeout(() => e.target.remove(), 200);
+                    }
+                    return;
+                }
+                if(wbToolMode === 'text') {
+                    if(e.target.classList.contains('wb-text-note')) return;
+                    const note = document.createElement('div');
+                    note.className = 'wb-text-note transition-all duration-200';
+                    note.contentEditable = true; note.style.color = wbTextColor;
+                    note.style.left = e.clientX + 'px'; note.style.top = (e.clientY - 20) + 'px'; 
+                    note.addEventListener('blur', function() { if(this.innerText.trim() === '') this.remove(); });
+                    layer.appendChild(note); setTimeout(() => note.focus(), 10);
+                }
+            });
+        }
+
+        function triggerPraise(main, sub) {
+            document.getElementById('teacher-hud')?.classList.remove('active'); 
+            const overlay = document.getElementById('praise-overlay'); const card = document.getElementById('praise-card');
+            state.xp += 100; updateHUD();
+            document.getElementById('praise-main').innerText = main; document.getElementById('praise-sub').innerText = sub;
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => card.classList.replace('scale-50', 'scale-100'), 50); shootConfetti();
+            setTimeout(() => { card.classList.replace('scale-100', 'scale-50'); overlay.classList.add('opacity-0', 'pointer-events-none'); }, 2500);
+        }
+
+        function shootConfetti() {
+            const cCanvas = document.getElementById('confetti-canvas'); const cCtx = cCanvas.getContext('2d');
+            cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight;
+            const pieces = []; const colors = ['#D4AF37', '#F3E5AB', '#FFFFFF'];
+            for(let i=0; i<60; i++) pieces.push({ x: cCanvas.width/2, y: cCanvas.height/2+100, vx: (Math.random()-0.5)*20, vy: (Math.random()-1)*20-5, size: Math.random()*6+3, color: colors[Math.floor(Math.random()*colors.length)], rot: Math.random()*360, rotSpeed: (Math.random()-0.5)*10 });
+            function animateC() {
+                cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height); let active = false;
+                pieces.forEach(p => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.5; p.rot += p.rotSpeed; if(p.y < cCanvas.height) active = true;
+                    cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.rot*Math.PI/180); cCtx.fillStyle = p.color; 
+                    cCtx.fillRect(-p.size/2, -p.size/2, p.size, p.size); cCtx.restore();
+                });
+                if(active) requestAnimationFrame(animateC); else cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+            }
+            animateC();
+        }
+        
+        window.onload = () => { updateHUD(); buildLessonNavigator(); goHome(); };
+    </script>
+</body>
+</html>
